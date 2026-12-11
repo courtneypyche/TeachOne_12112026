@@ -1,152 +1,314 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang='en'>
 <head>
-<meta charset="UTF-8">
-<title>AI Learning Academy — Overview Deck</title>
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body {
-    width: 100%; height: 100%;
-    background: #0b1d33;
-    font-family: 'Segoe UI', Arial, sans-serif;
-    overflow: hidden;
-  }
-  .slide {
-    display: none;
-    width: 100%; height: 100vh;
-    padding: 6vh 8vw;
-    color: #0b1d33;
-    background: #ffffff;
-    flex-direction: column;
-    justify-content: center;
-  }
-  .slide.active { display: flex; }
-  .tag {
-    display: inline-block;
-    font-size: 1.1rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: #ffffff;
-    background: #0021A5;
-    padding: 0.3em 0.9em;
-    border-radius: 6px;
-    margin-bottom: 1.2rem;
-    width: fit-content;
-  }
-  .tag.day2 { background: #7a1f3d; }
-  .tag.day3 { background: #1f6f54; }
-  .tag.day4 { background: #a55a00; }
-  h1 {
-    font-size: 3.2rem;
-    color: #0021A5;
-    margin-bottom: 0.3em;
-    line-height: 1.1;
-  }
-  h2 {
-    font-size: 2.3rem;
-    color: #0021A5;
-    margin-bottom: 0.6em;
-    line-height: 1.15;
-  }
-  h3 {
-    font-size: 1.3rem;
-    color: #FA4616;
-    margin: 0.8rem 0 0.4rem 0;
-  }
-  .subtitle {
-    font-size: 1.4rem;
-    color: #444;
-    margin-bottom: 1.2rem;
-  }
-  ul {
-    font-size: 1.25rem;
-    line-height: 1.5;
-    list-style: none;
-  }
-  ul li {
-    margin-bottom: 0.6rem;
-    padding-left: 1.5rem;
-    position: relative;
-  }
-  ul li::before {
-    content: "▸";
-    position: absolute;
-    left: 0;
-    color: #FA4616;
-    font-weight: bold;
-  }
-  .two-col {
-    display: flex;
-    gap: 3rem;
-    flex-wrap: wrap;
-  }
-  .two-col > div { flex: 1; min-width: 260px; }
-  .title-slide {
-    background: linear-gradient(135deg, #0021A5 0%, #003087 100%);
-    color: white;
-    align-items: center;
-    text-align: center;
-  }
-  .title-slide h1 { color: #ffffff; font-size: 3.6rem; }
-  .title-slide .subtitle { color: #d8e1ff; }
-  .agenda-slide ul { font-size: 1.5rem; }
-  .agenda-slide .tag { margin-right: 0.6em; margin-bottom: 0; }
-  .agenda-slide li { display: flex; align-items: baseline; gap: 0.8rem; padding-left: 0; }
-  .agenda-slide li::before { content: ""; }
-  .counter {
-    position: fixed;
-    bottom: 1.2rem;
-    right: 2rem;
-    font-size: 0.95rem;
-    color: #888;
-  }
-  .title-slide .counter { color: #aab; }
-  .nav-hint {
-    position: fixed;
-    bottom: 1.2rem;
-    left: 2rem;
-    font-size: 0.9rem;
-    color: #888;
-  }
-  .title-slide .nav-hint { color: #aab; }
-</style>
+    <meta charset='UTF-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+    <title>UF AI Learning Academy & Philosophy Overview Deck</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #111;
+            color: #eee;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            width: 100vw;
+        }
+        .deck-container {
+            position: relative;
+            width: 90vw;
+            height: 80vh;
+            max-width: 1100px;
+            max-height: 700px;
+            background: #1e1e24;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 40px;
+        }
+        .slide {
+            display: none;
+            height: 100%;
+            width: 100%;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .slide.active {
+            display: flex;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+        h1 {
+            font-size: 2.5rem;
+            color: #ffc72c; /* UF Accent Gold */
+            margin-bottom: 24px;
+            border-bottom: 2px solid #0021a5; /* UF Blue */
+            padding-bottom: 10px;
+        }
+        ul {
+            list-style-type: none;
+        }
+        li {
+            font-size: 1.35rem;
+            line-height: 1.6;
+            margin-bottom: 14px;
+            position: relative;
+            padding-left: 25px;
+        }
+        li::before {
+            content: "◆";
+            position: absolute;
+            left: 0;
+            color: #ffc72c;
+            font-size: 1rem;
+            top: 2px;
+        }
+        .controls {
+            position: absolute;
+            bottom: -50px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: space-between;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        .btn {
+            background: #0021a5;
+            color: #fff;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+        .btn:hover { background: #001871; }
+        .progress-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: #ffc72c;
+            transition: width 0.3s;
+            border-top-left-radius: 12px;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
 </head>
 <body>
 
-<!-- 1: TITLE -->
-<div class="slide title-slide active">
-  <h1>AI Learning Academy</h1>
-  <p class="subtitle">An Overview of the Workshop Series &amp; Supporting Resources</p>
-  <p class="subtitle" style="font-size:1.1rem; margin-top:2rem;">Day 1: AI Fundamentals &nbsp;·&nbsp; Day 2: Ethical AI &nbsp;·&nbsp; Day 3: AI Applications &nbsp;·&nbsp; Day 4: AI in Your College Classroom</p>
-</div>
-
-<!-- 2: AGENDA -->
-<div class="slide agenda-slide">
-  <h2>Agenda</h2>
-  <ul>
-    <li><span class="tag">Day 1</span> AI Fundamentals — what AI is, how it works, and AI &amp; accessibility</li>
-    <li><span class="tag day2">Day 2</span> Ethical AI — privacy, transparency, fairness, and AI safety/alignment</li>
-    <li><span class="tag day3">Day 3</span> AI Applications — AI for teachers and learners, vibe-coding workshop</li>
-    <li><span class="tag day4">Day 4</span> AI in Your College Classroom — faculty panels, assignment design, and "Beyond the Lecture" AI design workflow</li>
-  </ul>
-  <p style="margin-top:1.5rem; font-size:1.05rem; color:#555;">Plus supporting materials: course design templates, the CITT AI Prompt Cookbook, syllabus/policy guidance, and the "Artifacting Understanding" NotebookLM session.</p>
-</div>
-
-<!-- 3: DAY 1 -->
-<div class="slide">
-  <span class="tag">Day 1 · AI Fundamentals</span>
-  <h2>Know &amp; Understand AI</h2>
-  <div class="two-col">
-    <div>
-      <h3>Workshop Content</h3>
-      <ul>
-        <li>Conceptual overview of AI — what is/isn't AI, history, supervised/unsupervised learning, deep learning, reinforcement learning, LLMs, and generative AI</li>
-        <li>Hands-on activities and icebreakers to build community among participants</li>
-        <li>Closing focus: AI and accessibility — alt text, captions, PDF remediation, WCAG scanning tools</li>
-      </ul>
+<div class='deck-container'>
+    <div class='progress-bar' id='progressBar'></div>
+    
+    <!-- Slide 1 -->
+    <div class='slide active'>
+        <h1 style='text-align: center; color: #ffc72c;'>UF AI Learning Academy</h1>
+        <h3 style='text-align: center; color: #999; margin-bottom: 30px;'>Comprehensive Workshop & Course Design Overview</h3>
+        <ul>
+            <li>An integrated slide deck mapping pedagogic templates, philosophy, and tools</li>
+            <li>Groups materials across University guidelines, cookbooks, and framework documents</li>
+            <li>Supports academic alignment, technical safety, fairness, and classroom policies</li>
+            <li>Navigate using <b>Left/Right Arrow keys</b>, <b>Spacebar</b>, or the buttons below</li>
+        </ul>
     </div>
-    <div>
-      <h3>Supporting Materials</h3>
-      <ul>
-        <li><strong>Course design templates</strong> — CourseMap and Module 1 Outline for
+
+    <!-- Slide 2 -->
+    <div class='slide'>
+        <h1>Day 1: AI Fundamentals</h1>
+        <ul>
+            <li><b>Core Definition:</b> Understanding foundational AI architectures and Generative AI mechanisms</li>
+            <li><b>Demystifying Tech:</b> Explaining Large Language Models (LLMs) and neural networks simply</li>
+            <li><b>Practical Onboarding:</b> Initial hands-on navigation of AI capabilities and user prompt interfaces</li>
+            <li><b>Goal:</b> Aligning conceptual AI knowledge to lower barrier of entry for educators</li>
+        </ul>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class='slide'>
+        <h1>Day 2: Ethical AI</h1>
+        <ul>
+            <li><b>Framework Focus:</b> Introduction to institutional responsibility, fairness, and student privacy rights</li>
+            <li><b>Bias Mitigation:</b> Analyzing datasets to identify, measure, and minimize systemic bias</li>
+            <li><b>Academic Integration:</b> Guided session on introducing ethics systematically into early assignments</li>
+            <li><b>Source Context:</b> Derived from the CITT and Ethics Genially portal frameworks</li>
+        </ul>
+    </div>
+
+    <!-- Slide 4 -->
+    <div class='slide'>
+        <h1>Day 3: AI Applications</h1>
+        <ul>
+            <li><b>Strategic Workflow:</b> Translating basic prompts into applied learning tasks and activities</li>
+            <li><b>Active Demos:</b> Demonstrating real-world productivity, study assistants, and code analysis tools</li>
+            <li><b>Subject Adaption:</b> Best practices for tailoring general AI tools to specific academic fields</li>
+            <li><b>Task Design:</b> Structuring activities where students directly query and critique model outputs</li>
+        </ul>
+    </div>
+
+    <!-- Slide 5 -->
+    <div class='slide'>
+        <h1>Day 4: AI in the Classroom</h1>
+        <ul>
+            <li><b>Syllabus Formulation:</b> Translating AI policies directly into clear expectations and rules</li>
+            <li><b>Interactive Assignment Design:</b> Building scaffolds that turn AI from a shortcut to a collaborator</li>
+            <li><b>In-Class Management:</b> Handling live AI usage, detecting issues, and steering student habits</li>
+            <li><b>Continuous Feedback:</b> Iteratively assessing how AI integration shifts student learning outcomes</li>
+        </ul>
+    </div>
+
+    <!-- Slide 6 -->
+    <div class='slide'>
+        <h1>Course Design Templates</h1>
+        <ul>
+            <li><b>CourseMap Template:</b> Systematically links learning objectives to weekly modules and assessments</li>
+            <li><b>Module Outline:</b> Breaks down specific themes, reading materials, and content delivery timelines</li>
+            <li><b>Assignment Template:</b> Structures learning challenges with clear criteria, AI bounds, and rubrics</li>
+            <li><b>Syllabus Cohesion:</b> These components function together to verify alignment before semester kickoff</li>
+        </ul>
+    </div>
+
+    <!-- Slide 7 -->
+    <div class='slide'>
+        <h1>AI Prompt Cookbook (CITT)</h1>
+        <ul>
+            <li><b>Structured Prompting:</b> Leveraging Role, Context, Constraints, and Output format for better results</li>
+            <li><b>Iterative Refinement:</b> Techniques to conversationally guide LLMs to precise custom answers</li>
+            <li><b>Educator Toolset:</b> Pre-built templates for generating lesson plans, quiz questions, and study guides</li>
+            <li><b>Guardrails:</b> Guidance on preventing Hallucinations and ensuring generated facts are cross-referenced</li>
+        </ul>
+    </div>
+
+    <!-- Slide 8 -->
+    <div class='slide'>
+        <h1>Syllabus & Policy Guidance</h1>
+        <ul>
+            <li><b>Red Zone:</b> AI strictly forbidden to protect critical baseline skills and individual evaluation</li>
+            <li><b>Yellow Zone:</b> Guarded integration (e.g., brainstorming, editing) with explicit student citation</li>
+            <li><b>Green Zone:</b> Fully collaborative usage where AI is integrated as an active partner in the task</li>
+            <li><b>Clarity and Trust:</b> Establishes transparent boundaries to prevent academic integrity confusion</li>
+        </ul>
+    </div>
+
+    <!-- Slide 9 -->
+    <div class='slide'>
+        <h1>Artifacting Understanding</h1>
+        <ul>
+            <li><b>Active Retrieval:</b> Pedagogical approach focused on transforming passive reading into output</li>
+            <li><b>NotebookLM Integration:</b> Creating personalized AI tutors using curated course documents</li>
+            <li><b>Student Reflection:</b> Encourages deep learning through synthesizing source materials into artifacts</li>
+            <li><b>Metacognition:</b> Focuses on the student’s process of engaging with and critiquing AI structures</li>
+        </ul>
+    </div>
+
+    <!-- Slide 10 -->
+    <div class='slide'>
+        <h1>Philosophy: Privacy & Fairness</h1>
+        <ul>
+            <li><b>Core Question:</b> How do we balance proprietary technological advancement with human rights?</li>
+            <li><b>Data Harvesting:</b> Navigating the risks of mass extraction of intellectual property and personal data</li>
+            <li><b>Fair Distribution:</b> Managing systemic bias present in training datasets that skew downstream outputs</li>
+            <li><b>Mitigation Strategy:</b> Implementing strict data collection standards and transparent model testing</li>
+        </ul>
+    </div>
+
+    <!-- Slide 11 -->
+    <div class='slide'>
+        <h1>Philosophy: Transparency & Safety</h1>
+        <ul>
+            <li><b>Explainable AI (XAI):</b> The push to open black-box models so decision pathways can be analyzed</li>
+            <li><b>The Alignment Problem:</b> Ensuring the goals programmed into AI systems align with human welfare</li>
+            <li><b>Existential Safety:</b> Mitigating long-term risks of autonomous systems exceeding target limitations</li>
+            <li><b>Educational Mandate:</b> Teaching students to critically inspect AI reasoning instead of accepting default text</li>
+        </ul>
+    </div>
+
+    <!-- Slide 12 -->
+    <div class='slide'>
+        <h1>Synthesis: Integration Matrix</h1>
+        <ul>
+            <li><b>Unified Architecture:</b> Blending structural curriculum design templates with robust policy guardrails</li>
+            <li><b>Pedagogy Over Tech:</b> Keeping student learning goals primary, using AI selectively to reinforce them</li>
+            <li><b>Critical Inquiry:</b> Grounding workflow technical steps in Grant's philosophical and ethical questions</li>
+            <li><b>Empowered Educators:</b> Equipped to confidently deploy AI tools in their discipline-specific classrooms</li>
+        </ul>
+    </div>
+
+    <!-- Slide 13 -->
+    <div class='slide'>
+        <h1 style='text-align: center; color: #ffc72c;'>Next Steps & Action Plan</h1>
+        <h3 style='text-align: center; color: #999; margin-bottom: 30px;'>Empowering the Modern Academic Landscape</h3>
+        <ul>
+            <li><b>Action 1:</b> Map your next syllabus module to the Red/Yellow/Green boundary framework</li>
+            <li><b>Action 2:</b> Build active assignments where students must verify and edit AI-generated text</li>
+            <li><b>Action 3:</b> Leverage the CITT Prompt Cookbook to draft customized educational materials</li>
+            <li><b>Continuous Learning:</b> Follow the Academy's path to build ethical, safe, and effective learning environments</li>
+        </ul>
+    </div>
+
+    <div class='controls'>
+        <button class='btn' id='prevBtn'>Previous</button>
+        <span id='slideNumber'>Slide 1 of 13</span>
+        <button class='btn' id='nextBtn'>Next</button>
+    </div>
+</div>
+
+<script>
+    const slides = document.querySelectorAll('.slide');
+    const progressBar = document.getElementById('progressBar');
+    const slideNumber = document.getElementById('slideNumber');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    let currentSlide = 0;
+
+    function updateSlide() {
+        slides.forEach((slide, idx) => {
+            if (idx === currentSlide) {
+                slide.classList.add('active');
+            } else {
+                slide.classList.remove('active');
+            }
+        });
+        
+        const percent = ((currentSlide + 1) / slides.length) * 100;
+        progressBar.style.width = percent + '%';
+        slideNumber.textContent = `Slide ${currentSlide + 1} of ${slides.length}`;
+    }
+
+    function next() {
+        if (currentSlide < slides.length - 1) {
+            currentSlide++;
+            updateSlide();
+        }
+    }
+
+    function prev() {
+        if (currentSlide > 0) {
+            currentSlide--;
+            updateSlide();
+        }
+    }
+
+    nextBtn.addEventListener('click', next);
+    prevBtn.addEventListener('click', prev);
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'Enter') {
+            next();
+        } else if (e.key === 'ArrowLeft') {
+            prev();
+        }
+    });
+    
+    updateSlide();
+</script>
+</body>
+</html>
