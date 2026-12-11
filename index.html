@@ -68,13 +68,13 @@
         }
         li {
             font-size: 1.4rem;
-            line-height: 1.7;
+            line-height: 1.7;.
             margin-bottom: 18px;
             position: relative;
             padding-left: 35px;
             color: #e2e8f0;
         }
-        li strong {
+        li strong { 
             color: #fff;
             border-bottom: 1px dashed rgba(250, 70, 22, 0.4);
         }
@@ -150,8 +150,13 @@
             padding: 8px 20px;
             display: inline-block;
             border-radius: 8px;
-            margin-bottom: 30px;
+            margin-bottom: 15px;
             font-weight: bold;
+        }
+        .title-slide-layout h3 {
+            font-size: 1.6rem;
+            color: #f4f6f9;
+            margin-top: 10px;
         }
     </style>
 </head>
@@ -159,17 +164,12 @@
 
 <div class='deck-container'>
     <div class='progress-bar' id='progressBar'></div>
-    
+
     <!-- Slide 1 -->
     <div class='slide active title-slide-layout'>
-        <h1>UF AI Learning Academy</h1>
-        <h2>PMS 172 & PMS 287 Edition</h2>
-        <ul>
-            <li style='text-align: left;'>An integrated slide deck mapping pedagogic templates, philosophy, and tools</li>
-            <li style='text-align: left;'>Groups materials across University guidelines, cookbooks, and framework documents</li>
-            <li style='text-align: left;'>Supports academic alignment, technical safety, fairness, and classroom policies</li>
-            <li style='text-align: left;'>Navigate using <b>Left/Right Arrow keys</b>, <b>Spacebar</b>, or the buttons below</li>
-        </ul>
+        <h1>TeachOne: AI Learning Academy</h1>
+        <h2>Courtney Pyche</h2>
+        <h3>12-11-2026</h3>
     </div>
 
     <!-- Slide 2 -->
@@ -328,7 +328,7 @@
                 slide.classList.remove('active');
             }
         });
-        
+
         const percent = ((currentSlide + 1) / slides.length) * 100;
         progressBar.style.width = percent + '%';
         slideNumber.textContent = `Slide ${currentSlide + 1} of ${slides.length}`;
@@ -358,7 +358,7 @@
             prev();
         }
     });
-    
+
     updateSlide();
 </script>
 </body>
