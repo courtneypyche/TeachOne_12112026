@@ -7,9 +7,9 @@
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-            background-color: #111;
-            color: #eee;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background: radial-gradient(circle at center, #111e38 0%, #060b14 100%);
+            color: #f4f6f9;
             overflow: hidden;
             display: flex;
             flex-direction: column;
@@ -20,17 +20,20 @@
         }
         .deck-container {
             position: relative;
-            width: 90vw;
-            height: 80vh;
+            width: 92vw;
+            height: 82vh;
             max-width: 1100px;
             max-height: 700px;
-            background: #1e1e24;
-            border-radius: 12px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            background: rgba(26, 38, 57, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(250, 70, 22, 0.25);
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
             display: flex;
             flex-direction: column;
             justify-content: center;
-            padding: 40px;
+            padding: 50px;
+            transition: border-color 0.3s;
         }
         .slide {
             display: none;
@@ -41,66 +44,114 @@
         }
         .slide.active {
             display: flex;
-            animation: fadeIn 0.4s ease-in-out;
+            animation: slideFadeIn 0.5s cubic-bezier(0.25, 1, 0.5, 1);
         }
         h1 {
-            font-size: 2.5rem;
-            color: #ffc72c; /* UF Accent Gold */
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: #FA4616; /* UF Orange (PMS 172) */
             margin-bottom: 24px;
-            border-bottom: 2px solid #0021a5; /* UF Blue */
-            padding-bottom: 10px;
+            border-bottom: 3px solid #0021A5; /* UF Blue (PMS 287) */
+            padding-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        h3 {
+            font-size: 1.5rem;
+            color: #e2e8f0;
+            font-weight: 400;
+            margin-bottom: 20px;
         }
         ul {
             list-style-type: none;
         }
         li {
-            font-size: 1.35rem;
-            line-height: 1.6;
-            margin-bottom: 14px;
+            font-size: 1.4rem;
+            line-height: 1.7;
+            margin-bottom: 18px;
             position: relative;
-            padding-left: 25px;
+            padding-left: 35px;
+            color: #e2e8f0;
+        }
+        li strong {
+            color: #fff;
+            border-bottom: 1px dashed rgba(250, 70, 22, 0.4);
         }
         li::before {
-            content: "◆";
+            content: "";
             position: absolute;
-            left: 0;
-            color: #ffc72c;
-            font-size: 1rem;
-            top: 2px;
+            left: 5px;
+            top: 10px;
+            width: 10px;
+            height: 10px;
+            background-color: #FA4616; /* UF Orange Accent Dot */
+            border-radius: 50%;
+            box-shadow: 0 0 8px #FA4616;
         }
         .controls {
             position: absolute;
-            bottom: -50px;
-            left: 0;
-            right: 0;
+            bottom: 25px;
+            left: 50px;
+            right: 50px;
             display: flex;
             justify-content: space-between;
-            color: #aaa;
-            font-size: 0.9rem;
+            align-items: center;
+            color: #a0aec0;
+            font-size: 1rem;
         }
         .btn {
-            background: #0021a5;
+            background: #0021A5; /* UF Blue */
             color: #fff;
-            border: none;
-            padding: 8px 16px;
-            border-radius: 4px;
+            border: 2px solid rgba(250, 70, 22, 0.3);
+            padding: 10px 24px;
+            border-radius: 30px;
             cursor: pointer;
             font-weight: bold;
-            transition: 0.2s;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
-        .btn:hover { background: #001871; }
+        .btn:hover {
+            background: #FA4616; /* Swaps to Orange on Hover */
+            border-color: #0021A5;
+            box-shadow: 0 0 15px rgba(250, 70, 22, 0.5);
+            transform: translateY(-2px);
+        }
         .progress-bar {
             position: absolute;
             top: 0;
             left: 0;
-            height: 4px;
-            background: #ffc72c;
-            transition: width 0.3s;
-            border-top-left-radius: 12px;
+            height: 6px;
+            background: linear-gradient(90deg, #0021A5, #FA4616);
+            transition: width 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
         }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(5px); }
-            to { opacity: 1; transform: translateY(0); }
+        @keyframes slideFadeIn {
+            from { opacity: 0; transform: scale(0.98) translateY(10px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        /* Special styling for title cards */
+        .title-slide-layout {
+            text-align: center;
+        }
+        .title-slide-layout h1 {
+            border-bottom: none;
+            font-size: 3.5rem;
+            color: #FA4616;
+            margin-bottom: 10px;
+        }
+        .title-slide-layout h2 {
+            font-size: 1.8rem;
+            color: #0021A5;
+            background: #fff;
+            padding: 8px 20px;
+            display: inline-block;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            font-weight: bold;
         }
     </style>
 </head>
@@ -110,14 +161,14 @@
     <div class='progress-bar' id='progressBar'></div>
     
     <!-- Slide 1 -->
-    <div class='slide active'>
-        <h1 style='text-align: center; color: #ffc72c;'>UF AI Learning Academy</h1>
-        <h3 style='text-align: center; color: #999; margin-bottom: 30px;'>Comprehensive Workshop & Course Design Overview</h3>
+    <div class='slide active title-slide-layout'>
+        <h1>UF AI Learning Academy</h1>
+        <h2>PMS 172 & PMS 287 Edition</h2>
         <ul>
-            <li>An integrated slide deck mapping pedagogic templates, philosophy, and tools</li>
-            <li>Groups materials across University guidelines, cookbooks, and framework documents</li>
-            <li>Supports academic alignment, technical safety, fairness, and classroom policies</li>
-            <li>Navigate using <b>Left/Right Arrow keys</b>, <b>Spacebar</b>, or the buttons below</li>
+            <li style='text-align: left;'>An integrated slide deck mapping pedagogic templates, philosophy, and tools</li>
+            <li style='text-align: left;'>Groups materials across University guidelines, cookbooks, and framework documents</li>
+            <li style='text-align: left;'>Supports academic alignment, technical safety, fairness, and classroom policies</li>
+            <li style='text-align: left;'>Navigate using <b>Left/Right Arrow keys</b>, <b>Spacebar</b>, or the buttons below</li>
         </ul>
     </div>
 
@@ -244,8 +295,8 @@
 
     <!-- Slide 13 -->
     <div class='slide'>
-        <h1 style='text-align: center; color: #ffc72c;'>Next Steps & Action Plan</h1>
-        <h3 style='text-align: center; color: #999; margin-bottom: 30px;'>Empowering the Modern Academic Landscape</h3>
+        <h1 style='text-align: center; color: #FA4616;'>Next Steps & Action Plan</h1>
+        <h3 style='text-align: center; color: #e2e8f0; margin-bottom: 30px;'>Empowering the Modern Academic Landscape</h3>
         <ul>
             <li><b>Action 1:</b> Map your next syllabus module to the Red/Yellow/Green boundary framework</li>
             <li><b>Action 2:</b> Build active assignments where students must verify and edit AI-generated text</li>
