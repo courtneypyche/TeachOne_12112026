@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AI Learning Academy — Overview Deck</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%;
+    background: #0b1d33;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    overflow: hidden;
+  }
+  .slide {
+    display: none;
+    width: 100%; height: 100vh;
+    padding: 6vh 8vw;
+    color: #0b1d33;
+    background: #ffffff;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .slide.active { display: flex; }
+  .tag {
+    display: inline-block;
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #ffffff;
+    background: #0021A5;
+    padding: 0.3em 0.9em;
+    border-radius: 6px;
+    margin-bottom: 1.2rem;
+    width: fit-content;
+  }
+  .tag.day2 { background: #7a1f3d; }
+  .tag.day3 { background: #1f6f54; }
+  .tag.day4 { background: #a55a00; }
+  h1 {
+    font-size: 3.2rem;
+    color: #0021A5;
+    margin-bottom: 0.3em;
+    line-height: 1.1;
+  }
+  h2 {
+    font-size: 2.3rem;
+    color: #0021A5;
+    margin-bottom: 0.6em;
+    line-height: 1.15;
+  }
+  h3 {
+    font-size: 1.3rem;
+    color: #FA4616;
+    margin: 0.8rem 0 0.4rem 0;
+  }
+  .subtitle {
+    font-size: 1.4rem;
+    color: #444;
+    margin-bottom: 1.2rem;
+  }
+  ul {
+    font-size: 1.25rem;
+    line-height: 1.5;
+    list-style: none;
+  }
+  ul li {
+    margin-bottom: 0.6rem;
+    padding-left: 1.5rem;
+    position: relative;
+  }
+  ul li::before {
+    content: "▸";
+    position: absolute;
+    left: 0;
+    color: #FA4616;
+    font-weight: bold;
+  }
+  .two-col {
+    display: flex;
+    gap: 3rem;
+    flex-wrap: wrap;
+  }
+  .two-col > div { flex: 1; min-width: 260px; }
+  .title-slide {
+    background: linear-gradient(135deg, #0021A5 0%, #003087 100%);
+    color: white;
+    align-items: center;
+    text-align: center;
+  }
+  .title-slide h1 { color: #ffffff; font-size: 3.6rem; }
+  .title-slide .subtitle { color: #d8e1ff; }
+  .agenda-slide ul { font-size: 1.5rem; }
+  .agenda-slide .tag { margin-right: 0.6em; margin-bottom: 0; }
+  .agenda-slide li { display: flex; align-items: baseline; gap: 0.8rem; padding-left: 0; }
+  .agenda-slide li::before { content: ""; }
+  .counter {
+    position: fixed;
+    bottom: 1.2rem;
+    right: 2rem;
+    font-size: 0.95rem;
+    color: #888;
+  }
+  .title-slide .counter { color: #aab; }
+  .nav-hint {
+    position: fixed;
+    bottom: 1.2rem;
+    left: 2rem;
+    font-size: 0.9rem;
+    color: #888;
+  }
+  .title-slide .nav-hint { color: #aab; }
+</style>
+</head>
+<body>
+
+<!-- 1: TITLE -->
+<div class="slide title-slide active">
+  <h1>AI Learning Academy</h1>
+  <p class="subtitle">An Overview of the Workshop Series &amp; Supporting Resources</p>
+  <p class="subtitle" style="font-size:1.1rem; margin-top:2rem;">Day 1: AI Fundamentals &nbsp;·&nbsp; Day 2: Ethical AI &nbsp;·&nbsp; Day 3: AI Applications &nbsp;·&nbsp; Day 4: AI in Your College Classroom</p>
+</div>
+
+<!-- 2: AGENDA -->
+<div class="slide agenda-slide">
+  <h2>Agenda</h2>
+  <ul>
+    <li><span class="tag">Day 1</span> AI Fundamentals — what AI is, how it works, and AI &amp; accessibility</li>
+    <li><span class="tag day2">Day 2</span> Ethical AI — privacy, transparency, fairness, and AI safety/alignment</li>
+    <li><span class="tag day3">Day 3</span> AI Applications — AI for teachers and learners, vibe-coding workshop</li>
+    <li><span class="tag day4">Day 4</span> AI in Your College Classroom — faculty panels, assignment design, and "Beyond the Lecture" AI design workflow</li>
+  </ul>
+  <p style="margin-top:1.5rem; font-size:1.05rem; color:#555;">Plus supporting materials: course design templates, the CITT AI Prompt Cookbook, syllabus/policy guidance, and the "Artifacting Understanding" NotebookLM session.</p>
+</div>
+
+<!-- 3: DAY 1 -->
+<div class="slide">
+  <span class="tag">Day 1 · AI Fundamentals</span>
+  <h2>Know &amp; Understand AI</h2>
+  <div class="two-col">
+    <div>
+      <h3>Workshop Content</h3>
+      <ul>
+        <li>Conceptual overview of AI — what is/isn't AI, history, supervised/unsupervised learning, deep learning, reinforcement learning, LLMs, and generative AI</li>
+        <li>Hands-on activities and icebreakers to build community among participants</li>
+        <li>Closing focus: AI and accessibility — alt text, captions, PDF remediation, WCAG scanning tools</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Supporting Materials</h3>
+      <ul>
+        <li><strong>Course design templates</strong> — CourseMap and Module 1 Outline for structuring objectives, readings, and assessments [2][3][4]</li>
+        <li><strong>UF AI assignment template</strong> — rubric-building exercise for applying AI-literate course design [5]</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- 4: DAY 2 -->
+<div class="slide">
+  <span class="tag day2">Day 2 · Ethical AI</span>
+  <h2>Privacy, Transparency, Fairness &amp; Safety</h2>
+  <div class="two-col">
+    <div>
+      <h3>Privacy</h3>
+      <ul>
+        <li>What is privacy? Constitutional vs. informational privacy — control over who accesses personal data [11]</li>
+        <li>Why it matters: self-interested reasons (manipulation, control over relationships) and public-interest reasons (social progress, resisting government overreach) [11]</li>
+        <li>How companies "protect" it: de-identification (often reversible) and terms &amp; conditions (rarely read) [11]</li>
+      </ul>
+      <h3>Transparency ("Black Box" Problem)</h3>
+      <ul>
+        <li>Black box models are unexplainable, even when highly accurate (e.g., CURB-65 vs. deep neural nets) [12]</li>
+        <li>Key risks: safety (distributional shift, e.g., asthma/pneumonia case) and fairness in high-stakes decisions [12]</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Fairness</h3>
+      <ul>
+        <li>Algorithmic bias arises from biased proxies, redundant encoding, and upstream institutional bias (e.g., Amazon hiring tool, healthcare risk scores, pulse oximeters) [13]</li>
+        <li>Wrongful discrimination: unequal treatment not morally justified — direct (animus/negligence) vs. indirect [13]</li>
+        <li>Solutions: better proxies, statistical fairness criteria — no single "silver bullet" [13]</li>
+      </ul>
+      <h3>AI Safety &amp; Alignment</h3>
+      <ul>
+        <li>Session plan situates privacy, fairness, and transparency as parts of a broader AI safety/alignment discussion</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- 5: DAY 3 -->
+<div class="slide">
+  <span class="tag day3">Day 3 · AI Applications</span>
+  <h2>AI for Teaching &amp; Learning</h2>
+  <div class="two-col">
+    <div>
+      <h3>Morning Session</h3>
+      <ul>
+        <li>AI "hacks" for instructor productivity and efficiency [10]</li>
+        <li>AI for student engagement — real-world teaching examples and Teachable Machine activities [10]</li>
+        <li>SWOT activity: Strengths, Weaknesses, Opportunities, Threats of generative AI in teaching [10]</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Afternoon Session</h3>
+      <ul>
+        <li>AI "vibe-coding" workshop — hands-on building of a course application [10]</li>
+        <li>Showcase of participant projects, discussion of successes/challenges [10]</li>
+      </ul>
+      <h3>Prompting Resource</h3>
+      <ul>
+        <li>AI Prompt Cookbook (CITT) — ready-made prompt "recipes" for image generation, assignment variations, and activity design [6]</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- 6: DAY 4 -->
+<div class="slide">
+  <span class="tag day4">Day 4 · AI in Your College Classroom</span>
+  <h2>From Theory to Classroom Practice</h2>
+  <div class="two-col">
+    <div>
+      <h3>Workshop Sessions</h3>
+      <ul>
+        <li><strong>AI Across the Curriculum</strong> (van Oostrom) — UF's AI University blueprint, 200+ AI courses, AI certificate/medallion [8]</li>
+        <li><strong>AI in Teaching Panel</strong> (Reyes, Therriault, Wooten) — clinical chatbot simulations, scaffolded assignments, learner autonomy [8]</li>
+        <li><strong>AI Assignments in the Digital Age</strong> (Dobrin) — 4-phase framework: planning, development, deployment, assessment [8]</li>
+        <li><strong>Design &amp; Build Workshop</strong> — Crazy 8s ideation, peer feedback, and building a real AI assignment [8]</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Real-World Examples</h3>
+      <ul>
+        <li><strong>Schafer — "Artifacting Understanding"</strong>: uses Navigator AI Notebook to scaffold reading; students build a "working definition" note that evolves through summary, Q&amp;A, and Studio artifacts [7]</li>
+        <li><strong>Macadangdang — "Beyond the Lecture"</strong>: human-centered AI workflow (Reimagine → Create → Explore → Improve) for turning course content into interactive Canvas activities, grounded
